@@ -325,7 +325,7 @@ export function runEngineReadinessR4Checks(): { passed: number; failed: number }
     };
     check('W6a the tie sentence no longer says "measurably better"; it states the threshold from the constant and that it is closer than the tool can separate', () => {
         let seen = 0;
-        for (const p of w3Patients(9300000, 600)) {
+        for (const p of w3Patients(9300000, 1200)) {
             const o = runTier(p);
             const lines = allWhy(o);
             assert.ok(!lines.some(t => /measurably better/.test(t)), 'old wording present');

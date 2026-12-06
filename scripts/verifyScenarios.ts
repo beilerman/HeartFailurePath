@@ -1,6 +1,7 @@
 import { runTreatmentTransitionChecks } from './treatmentTransitionChecks';
 import { runSystemicReviewChecks } from './systemicReviewChecks';
 import { runIncompleteDataChecks } from './incompleteDataChecks';
+import { runInputBoundsChecks } from './inputBoundsChecks';
 import { runMedicationPropertyChecks } from './medicationPropertyChecks';
 import { loopReductionHeldAtModeledPlateau, smallestStepBelow } from '../services/engine/candidates';
 import { dosesPerDay } from '../services/engine/regimenUtils';
@@ -4377,6 +4378,8 @@ async function runVerification() {
         passed += systemic.passed; failed += systemic.failed;
         const incomplete = runIncompleteDataChecks();
         passed += incomplete.passed; failed += incomplete.failed;
+        const inputBounds = runInputBoundsChecks();
+        passed += inputBounds.passed; failed += inputBounds.failed;
         const transitions = runTreatmentTransitionChecks();
         passed += transitions.passed; failed += transitions.failed;
         const medications = runMedicationPropertyChecks();

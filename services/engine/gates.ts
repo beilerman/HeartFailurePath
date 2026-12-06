@@ -1,4 +1,5 @@
 /** Input audit and safety gates (stages 1-3 of the pipeline). Moved verbatim from simulationService.ts (phase 4). */
+import { INPUT_BOUNDS } from './inputBounds';
 import { Medication, Patient, RegimenMed, SimulationOutput } from '../../types';
 import { drugFacts } from './drugFacts';
 import { valueUnknown, congestionFindingCount, isAcutelyDecompensated, pregnancyStatusRequired, kidneyNotEntered, weightAboveDryKg, kgText } from '../clinicalPredicates';
@@ -56,15 +57,15 @@ export function auditCriticalData(patient: Patient): CriticalDataAudit {
 /** One entry per implausible-value rule: the numeric fields it reads, the condition and the message. One table, so `implausibleFields` (below) can never drift from the alert. */
 const roundedPotassium = (p: Patient): number => (typeof p.potassium === 'number' && Number.isFinite(p.potassium) && p.potassium > 0 ? Math.round(p.potassium * 10) / 10 : 0);
 const PHYSIOLOGIC_CHECKS: ReadonlyArray<{ fields: readonly (keyof Patient)[]; bad: (p: Patient) => boolean; msg: (p: Patient) => string }> = [
-    { fields: ['lvef'], bad: p => p.lvef > 80, msg: p => `LVEF ${p.lvef}% exceeds the physiologic maximum (~80%). Verify entry.` },
+    { fields: ['lvef'], bad: p => p.lvef > INPUT_BOUNDS.lvef.max, msg: p => `LVEF ${p.lvef}% exceeds the physiologic maximum (~80%). Verify entry.` },
     // R12 D5(e): potassium is rounded to one decimal on entry, so every path reads the same value: 8.01 to 8.04 is 8.0 (not above 8.0), 8.05 is 8.1.
-    { fields: ['potassium'], bad: p => roundedPotassium(p) > 8.0, msg: p => `Serum potassium ${roundedPotassium(p)} mEq/L is extreme — confirm units (mEq/L, not mg) and rule out a transcription error. ${POTASSIUM_ABOVE_8_ACTION}` },
-    { fields: ['potassium'], bad: p => p.potassium > 0 && p.potassium < 2.0, msg: p => `Serum potassium ${p.potassium} mEq/L is below survivable range — verify entry.` },
-    { fields: ['sbp', 'dbp'], bad: p => p.sbp > 260 || p.dbp > 200, msg: p => `Blood pressure ${p.sbp}/${p.dbp} mmHg is outside the recordable range — verify entry.` },
+    { fields: ['potassium'], bad: p => roundedPotassium(p) > INPUT_BOUNDS.potassium.max, msg: p => `Serum potassium ${roundedPotassium(p)} mEq/L is extreme — confirm units (mEq/L, not mg) and rule out a transcription error. ${POTASSIUM_ABOVE_8_ACTION}` },
+    { fields: ['potassium'], bad: p => p.potassium > 0 && p.potassium < INPUT_BOUNDS.potassium.min, msg: p => `Serum potassium ${p.potassium} mEq/L is below survivable range — verify entry.` },
+    { fields: ['sbp', 'dbp'], bad: p => p.sbp > INPUT_BOUNDS.sbp.max || p.dbp > INPUT_BOUNDS.dbp.max, msg: p => `Blood pressure ${p.sbp}/${p.dbp} mmHg is outside the recordable range — verify entry.` },
     { fields: ['egfr'], bad: p => p.egfr > 150, msg: p => `eGFR ${p.egfr} mL/min/1.73m² exceeds the physiologic maximum (~120). Verify entry.` },
-    { fields: ['pulse'], bad: p => p.pulse > 250 || (p.pulse > 0 && p.pulse < 20), msg: p => `Heart rate ${p.pulse} bpm is outside the physiologic range — verify entry.` },
-    { fields: ['creatinine'], bad: p => p.creatinine > 20, msg: p => `Creatinine ${p.creatinine} mg/dL is extreme — confirm units and entry.` },
-    { fields: ['oxygen_saturation'], bad: p => typeof p.oxygen_saturation === 'number' && p.oxygen_saturation > 100, msg: p => `Oxygen saturation ${p.oxygen_saturation}% is above 100%. Verify entry.` },
+    { fields: ['pulse'], bad: p => p.pulse > INPUT_BOUNDS.pulse.max || (p.pulse > 0 && p.pulse < INPUT_BOUNDS.pulse.min), msg: p => `Heart rate ${p.pulse} bpm is outside the physiologic range — verify entry.` },
+    { fields: ['creatinine'], bad: p => p.creatinine > INPUT_BOUNDS.creatinine.max, msg: p => `Creatinine ${p.creatinine} mg/dL is extreme — confirm units and entry.` },
+    { fields: ['oxygen_saturation'], bad: p => typeof p.oxygen_saturation === 'number' && p.oxygen_saturation > INPUT_BOUNDS.oxygen_saturation.max, msg: p => `Oxygen saturation ${p.oxygen_saturation}% is above 100%. Verify entry.` },
     { fields: ['bmi'], bad: p => p.bmi > 80 || (p.bmi > 0 && p.bmi < 10), msg: p => `BMI ${p.bmi} is outside the physiologic range — verify height/weight entry.` },
 ];
 /**

@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { Patient } from '../../types';
 import { validatePatientForm } from './formValidation';
 import { HYPOTENSION_SBP_BELOW, MRA_START_K_MAX, MRA_START_K_CEILING, HYPOKALEMIA_K_BELOW, BB_HR_BELOW, SEVERE_CKD_EGFR_BELOW, LOW_OUTPUT, knownUrgentFindings } from '../../services/simulationService';
-import { derivedFields } from '../../services/clinicalPredicates';
+import { withDerivedEgfrBmi } from '../../services/engine/inputContract';
+import { systolicNotAboveDiastolic } from '../../services/engine/inputBounds';
 import { isLowOutputState } from '../../services/engine/regimenUtils';
 import { RAAS_START_K_CAUTION } from '../../services/engine/thresholds';
 import { DemographicsSection } from './DemographicsSection';
@@ -36,13 +37,10 @@ export function usePatientFormModel({ patientData, setPatientData, onValidityCha
     // A host that goes away (view switch, new patient) takes its unfinished drafts with it; never leave the run gate blocked by them.
     useEffect(() => () => { onPendingChange?.(false); }, [onPendingChange]);
 
-    // eGFR and BMI are computed, not entered: one shared function (clinicalPredicates.derivedFields), which the sample-patient fixtures also satisfy.
+    // eGFR and BMI are computed, not entered: one shared function (inputContract.withDerivedEgfrBmi, which uses clinicalPredicates.derivedFields), which the sample-patient fixtures also satisfy.
     useEffect(() => {
-        const d = derivedFields(patientData);
-        // A non-finite derived value (e.g. a negative creatinine) is the blank sentinel 0; NaN never goes into state (NaN !== NaN would loop).
-        const egfr = Number.isFinite(d.egfr) ? d.egfr : 0;
-        const bmi = Number.isFinite(d.bmi) ? d.bmi : 0;
-        if (!Object.is(egfr, patientData.egfr) || !Object.is(bmi, patientData.bmi)) setPatientData(prev => ({ ...prev, egfr, bmi }));
+        const d = withDerivedEgfrBmi(patientData, true); // the same function the engine applies (inputContract.ts); here it always replaces, because the field is calculated
+        if (!Object.is(d.egfr, patientData.egfr) || !Object.is(d.bmi, patientData.bmi)) setPatientData(prev => ({ ...prev, egfr: d.egfr, bmi: d.bmi }));
     }, [patientData, setPatientData]);
 
     // Rhythm AFib records the atrial fibrillation history (the comorbidity) so the two cannot disagree.
@@ -63,7 +61,7 @@ export function usePatientFormModel({ patientData, setPatientData, onValidityCha
     // --- 2c. Clinical warnings ---
     const clinicalWarnings = useMemo(() => {
         const warnings: Record<string, string> = {};
-        const hasInvalidBP = patientData.sbp > 0 && patientData.dbp > 0 && patientData.sbp <= patientData.dbp;
+        const hasInvalidBP = systolicNotAboveDiastolic(patientData);
 
         if (hasInvalidBP) warnings.sbp = 'Invalid BP entry: SBP must exceed DBP';
         else if (!validationErrors.sbp && patientData.sbp > 0 && patientData.sbp < HYPOTENSION_SBP_BELOW) warnings.sbp = 'Hemodynamic instability - no drug recs will be generated';

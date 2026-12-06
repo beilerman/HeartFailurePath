@@ -7,6 +7,8 @@ import { MEDICATION_FORMULARY, RELEVANT_COMORBIDITIES, RELEVANT_EXTERNAL_MEDICAT
 import { isExamFinding } from '../clinicalPredicates';
 import { isScopeLabel } from './scopeGate';
 import { exposureErrors, copyExposure } from './medicationExposure';
+import { rangeErrors } from './inputBounds';
+import { derivedFields, valueUnknown } from '../clinicalPredicates';
 
 const indexedLabels = (names: readonly string[]) => new Map(names.map(name => [name.toLowerCase(), name]));
 const conditions = indexedLabels(RELEVANT_COMORBIDITIES);
@@ -36,7 +38,8 @@ export function validateEngineInput(patient: Patient, mode: 'review' | 'draft' =
         const value = patient[field];
         if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || (review && value < 0))) fail(`${field} must be a finite, non-negative number or left blank.`);
     }
-    if (review && patient.age > 0 && patient.age < 18) fail('This model is limited to adults aged 18 years or older.');
+    // Numeric entry limits (age 18–120, height, vital signs, laboratory values, weights...) come from the one table the form also reads (inputBounds.ts). Age below 18 is reported by it.
+    if (review) for (const e of rangeErrors(patient, 'engine')) fail(e.message);
     for (const field of ['cost_sensitivity', 'complexity_tolerance'] as const) {
         if (review && patient[field] > 10) fail(`${field} must be between 0 and 10.`);
     }
@@ -99,4 +102,31 @@ export function validateEngineInput(patient: Patient, mode: 'review' | 'draft' =
     if (patient.iron_course_review !== undefined && !['first_course','repeat_reviewed','unknown'].includes(patient.iron_course_review)) fail('Select an iron-course history assessment.');
     if (patient.phosphate_review !== undefined && !['not_indicated','acceptable','low','unknown'].includes(patient.phosphate_review)) fail('Select a phosphate safety assessment.');
     return { errors: [...new Set(errors)], regimen };
+}
+
+
+/** A rhythm of AFib records the atrial fibrillation history (the comorbidity) so the two cannot disagree. Idempotent. */
+export const withRhythmComorbidity = (p: Patient): Patient =>
+    p?.rhythm === 'AFib' && p.comorbidities instanceof Set && !p.comorbidities.has('Atrial Fibrillation') ? { ...p, comorbidities: new Set(p.comorbidities).add('Atrial Fibrillation') } : p;
+
+/**
+ * The two values the form computes rather than takes as entered: eGFR (CKD-EPI from creatinine, age, sex) and BMI (from height and current weight).
+ * A source value that is missing or unusable gives 0, the "not entered" sentinel; NaN never leaves this function.
+ * `overwrite` false (the engine): a value the caller supplied is kept and only a blank one is derived. `overwrite` true (the form): the field is calculated, so it is always replaced.
+ */
+export function withDerivedEgfrBmi(p: Patient, overwrite = false): Patient {
+    if (!p || typeof p !== 'object') return p;
+    let egfr: number, bmi: number;
+    try {
+        const d = derivedFields({ creatinine: p.creatinine, age: p.age, sex: p.sex, height_cm: p.height_cm, bmi: p.bmi, volume_status: { current_weight_kg: p.volume_status?.current_weight_kg } } as never);
+        egfr = Number.isFinite(d.egfr) ? d.egfr : 0; bmi = Number.isFinite(d.bmi) ? d.bmi : 0;
+    } catch { return p; }
+    const nextEgfr = overwrite || valueUnknown(p.egfr) ? egfr : p.egfr;
+    const nextBmi = overwrite || valueUnknown(p.bmi) ? bmi : p.bmi;
+    return Object.is(nextEgfr, p.egfr) && Object.is(nextBmi, p.bmi) ? p : { ...p, egfr: nextEgfr, bmi: nextBmi };
+}
+
+/** Step 0 normalization: every value the engine reads that the form would have derived (eGFR, BMI, the AFib comorbidity). The one place this logic lives. */
+export function withDerivedFields(p: Patient, options: { overwrite?: boolean } = {}): Patient {
+    return withRhythmComorbidity(withDerivedEgfrBmi(p, options.overwrite === true));
 }

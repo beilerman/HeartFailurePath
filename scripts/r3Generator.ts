@@ -1,6 +1,7 @@
 // Seeded state-combination random patient generator (adopted from the round 3 engine reviewer's gen3.ts; the engine context is bound to this repository). Seeds: use >= 7,000,000.
 import { MEDICATION_FORMULARY as F, RELEVANT_COMORBIDITIES, RELEVANT_EXTERNAL_MEDICATIONS } from '../constants';
 import { reconcileDerivedFields } from '../data/scenarios';
+import { INPUT_BOUNDS } from '../services/engine/inputBounds';
 export interface Ctx { F: any[]; reconcileDerivedFields: (p: any) => any; RELEVANT_COMORBIDITIES: string[]; RELEVANT_EXTERNAL_MEDICATIONS: string[] }
 function mkr(seed: number) { let a = (seed * 40503 + 977) >>> 0; return () => { a = (a + 0x9E3779B9) >>> 0; let t = a ^ (a >>> 16); t = Math.imul(t, 0x21f0aaad); t ^= t >>> 15; t = Math.imul(t, 0x735a2d97); t ^= t >>> 15; return (t >>> 0) / 4294967296; }; }
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -71,8 +72,10 @@ export function gen3(ctx: Ctx, seed: number, forced?: State[]): Gen3 {
   };
   if (has('bcrRise') || Y(0.15)) base.baseline_creatinine = r1(base.creatinine * P(has('bcrRise') ? [0.4, 0.5, 0.6] : [0.5, 0.7, 1, 1.3]));
   const q = ctx.reconcileDerivedFields(base);
-  if (egfr === 0) q.egfr = 0;
+  if (egfr === 0 && !(q.creatinine > 0)) q.egfr = 0; // eGFR is derived from a present creatinine in step 0 (inputContract.withDerivedFields)
   if (has('blankLab')) q.creatinine = 0;
+  // reconcileDerivedFields can lift BUN with a very low eGFR; the form and step 0 both reject a BUN above the shared limit, so the generated patient stays inside it
+  if (q.bun > INPUT_BOUNDS.bun.max) q.bun = INPUT_BOUNDS.bun.max;
   const conf = !has('unconfirmed') && Y(0.85);
   if (conf) q.current_regimen = q.current_regimen.map((x: any) => ({ ...x, exposure: { status: 'active', adherence: 'consistent', dose_interval_reviewed: true } }));
   else if (Y(0.5)) q.current_regimen = q.current_regimen.map((x: any) => { const k2 = r(); return { ...x, exposure: k2 < 0.5 ? { status: 'active', adherence: 'consistent', dose_interval_reviewed: Y(0.5) } : k2 < 0.7 ? { status: 'held', restart_or_repeat_reviewed: Y(0.5) } : k2 < 0.85 ? { status: 'unknown' } : { status: 'active', adherence: 'partial' } }; });

@@ -418,7 +418,8 @@ export function runEngineReadinessR6Checks(): { passed: number; failed: number }
             assert.ok(/Creatinine not entered/.test(t) && /creatinine not entered; obtain a BMP/i.test(t) || /Creatinine not entered/.test(t), `creatinine ${label}: the missing field is not named: ${t.slice(0, 300)}`);
             assert.ok(!/eGFR not entered/.test(t), `creatinine ${label}: says the eGFR is missing`);
             const u = kidneyTexts(runEngine(base({ egfr: form as number, creatinine: 1.2 }, [entry('Carvedilol', 12.5, 'bid')])));
-            assert.ok(/eGFR not entered/.test(u) && !/Creatinine not entered/.test(u), `eGFR ${label}: ${u.slice(0, 300)}`);
+            // Step 0 derives a blank eGFR from a creatinine that is entered (inputContract.withDerivedFields), so neither field is reported missing
+            assert.ok(!/eGFR not entered/.test(u) && !/Creatinine not entered/.test(u), `eGFR ${label}: ${u.slice(0, 300)}`);
             const both = kidneyTexts(runEngine(base({ egfr: form as number, creatinine: form as number }, [entry('Carvedilol', 12.5, 'bid')])));
             assert.ok(/Renal function \(eGFR \/ creatinine\) not entered/.test(both), `both ${label}`);
         }

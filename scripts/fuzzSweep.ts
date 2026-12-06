@@ -175,7 +175,7 @@ export function checkPatient(seed: number, p: Patient): Violation[] {
     if (JSON.stringify(normalize(p)) !== before) add('INPUT_MUTATED', 'patient object changed by the run');
     try { if (JSON.stringify(normalize(run(p))) !== JSON.stringify(normalize(out))) add('NONDETERMINISTIC', 'second run differs'); } catch { add('THROW_SECOND_RUN', ''); }
 
-    const K = p.potassium, kKnown = known(K), egfrKnown = known(p.egfr) && known(p.creatinine);
+    const K = p.potassium, kKnown = known(K), egfrKnown = known(p.creatinine) && (known(p.egfr) || (p.age > 0 && calculateCKDEPI(p.creatinine, p.age, p.sex) > 0)); // a blank eGFR is derived from an entered creatinine, age and sex in step 0
     const cur = currentByName(p);
     const curClasses = new Set([...cur.values()].map(m => m.med.drug_class));
     const hasCurRaas = [...curClasses].some(c => RAAS.has(c)), hasCurMra = [...curClasses].some(c => MRA.has(c));

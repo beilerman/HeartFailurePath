@@ -3,7 +3,7 @@ import { MEDICATION_FORMULARY } from '../constants';
 import { resolveAllergy, expandAllergies } from './engine/allergy';
 import { hasAngioedemaHistory } from './engine/intolerance';
 import { classifyPhenotype as classifyPhenotypeForSwitch } from './engine/domains';
-import { reconciledHistory, validateEngineInput } from './engine/inputContract';
+import { reconciledHistory, validateEngineInput, withDerivedFields } from './engine/inputContract';
 import { isActiveExposure } from './engine/medicationExposure';
 import { Patient, RegimenMed, SimulationOutput } from '../types';
 import { blankIronInputsToUndefined, valueUnknown, weightAboveDryKg, kgText } from './clinicalPredicates';
@@ -98,6 +98,8 @@ export function generateAndScoreModifications(
     const resolved = dedupeCurrentRegimen(input.regimen);
     const incomplete = !Array.isArray(patient?.current_regimen) || input.regimen.length !== patient.current_regimen.length;
     patient = { ...patient, ...reconciledHistory(patient), medication_list_incomplete: incomplete || undefined, recorded_medication_exposures: resolved.regimen, current_regimen: resolved.regimen.filter(isActiveExposure) };
+    // Step 0 normalization: eGFR, BMI and the AFib comorbidity are derived here, once, for every caller (the form, a script, a batch file) instead of by each caller (inputContract.ts).
+    patient = withDerivedFields(patient);
     const scope = scopeStatusFor(patient);
     const out0 = runEngine(patient, availableMedNames, prices, input.errors, resolved);
     // R7 W7: the hold alert's clause about a switch to sacubitril/valsartan is true only where the tool would offer that switch for this patient: a reduced-EF upgrade (candidates.ts), with the
