@@ -1,6 +1,6 @@
 # Rating form
 
-Rule set 2026-11-25.1, dated 25 November 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
 
 ## Instructions (one page)
 

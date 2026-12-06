@@ -137,4 +137,6 @@ Do not ship API keys or model secrets in client-side bundles. Keep secrets serve
 ## To-Do
 
 - (len) Test passing a single JSON file into the engine and getting a single JSON file as results.
+- (len) Fix npm issue in 'git push'
+- (len) Verify that we have all treatment options and at least dummy insurance prices for them. If we don't have insurance prices for a specific treatment option, we should set the price to something arbitrarily high like 999999.99 to exclude them.
 

@@ -15,9 +15,10 @@
 #                     call decodes the JSON and runs the whole engine; nothing is cached.
 #   --help            show this text
 #
-# Can be called from any directory. Exit status: 0 = the engine ran (an input file the engine
-# rejects still runs: the INPUT ERROR alerts are the result), 2 = the file could not be found
-# or read, or the command line was wrong.
+# Can be called from any directory. Exit status: 0 = the engine accepted the input (a clinical
+# safety stop is still 0), 1 = the engine rejected the input (bad JSON, a missing or mistyped
+# field, or a value Step 0 refuses: the INPUT ERROR alerts are printed), 2 = the file could not
+# be found or read, or the command line was wrong.
 
 set -u
 
@@ -36,7 +37,7 @@ for arg in "$@"; do
     --usecase=*) USECASE="${arg#--usecase=}" ;;
     --full) FULL="--full" ;;
     --trials=*) TRIALS="${arg#--trials=}"; TRIALS_GIVEN=1 ;;
-    -h|--help) sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,21p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
