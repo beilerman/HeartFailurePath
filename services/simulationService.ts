@@ -4,6 +4,7 @@ import { resolveAllergy, expandAllergies } from './engine/allergy';
 import { hasAngioedemaHistory } from './engine/intolerance';
 import { classifyPhenotype as classifyPhenotypeForSwitch } from './engine/domains';
 import { reconciledHistory, validateEngineInput, withDerivedFields } from './engine/inputContract';
+import { decodeHeartFailurePathInput, type HeartFailurePathInput } from './engine/jsonInput';
 import { isActiveExposure } from './engine/medicationExposure';
 import { Patient, RegimenMed, SimulationOutput } from '../types';
 import { blankIronInputsToUndefined, valueUnknown, weightAboveDryKg, kgText } from './clinicalPredicates';
@@ -86,7 +87,27 @@ function loopDuplicateTotals(kept: RegimenMed, removed: RegimenMed[]): string {
     const both = oralLoopFe([kept, ...removed]), only = oralLoopFe([kept]);
     return only < both - 1e-9 ? ` Taking ${removed.length === 1 ? 'both' : removed.length === 2 ? 'all three' : `all ${removed.length + 1}`}, the total oral loop diuretic dose is about ${Math.round(both * 10) / 10} mg of furosemide a day; with only ${kept.med.name} kept it would be about ${Math.round(only * 10) / 10}.` : '';
 }
-export function generateAndScoreModifications(
+/**
+ * Public entry point. Two call forms, one engine:
+ *   generateAndScoreModifications(input)                       input: a JSON string, or the parsed object, of
+ *                                                              {"HeartFailurePath": {"patient": {...}, "availableMeds": [...], "prices": {...}}}
+ *   generateAndScoreModifications(patient, availableMeds, prices)   the in-process form used by the UI and the tests
+ * The JSON form is decoded here, at the start of Step 0 (services/engine/jsonInput.ts), into the three values the
+ * second form takes; a document that is not valid JSON, or does not have the shape above, returns a normal
+ * SimulationOutput with INPUT ERROR alerts and no option. Neither form throws on bad input.
+ */
+export function generateAndScoreModifications(input: string | HeartFailurePathInput | Record<string, unknown>): SimulationOutput;
+export function generateAndScoreModifications(patient: Patient, availableMedNames: Set<string>, prices: Record<string, number>): SimulationOutput;
+export function generateAndScoreModifications(...args: unknown[]): SimulationOutput {
+    if (args.length <= 1) {
+        const decoded = decodeHeartFailurePathInput(args[0]);
+        if (!decoded.ok) return { scoredRegimens: [], excludedMedications: [], clinicalAlerts: decoded.errors, monitoringPlan: [] };
+        return scoreModificationsFor(decoded.value.patient, decoded.value.availableMeds, decoded.value.prices);
+    }
+    return scoreModificationsFor(args[0] as Patient, args[1] as Set<string>, args[2] as Record<string, number>);
+}
+
+function scoreModificationsFor(
     patient: Patient,
     availableMedNames: Set<string>,
     prices: Record<string, number>

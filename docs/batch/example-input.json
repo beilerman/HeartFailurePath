@@ -1,0 +1,164 @@
+{
+  "HeartFailurePath": {
+    "patient": {
+      "is_pregnant": false,
+      "age": 65,
+      "sex": "Male",
+      "race": "White",
+      "height_cm": 178,
+      "bmi": 23,
+      "sbp": 100,
+      "dbp": 70,
+      "pulse": 68,
+      "oxygen_saturation": 96,
+      "rhythm": "AFib",
+      "nt_pro_bnp": 2000,
+      "nyha_class": "III",
+      "kccq_score": 45,
+      "daily_step_count": 3500,
+      "lvef": 25,
+      "lvedd": 65,
+      "lavi": 42,
+      "peak_flow_lpm": 400,
+      "egfr": 45,
+      "potassium": 4.9,
+      "creatinine": 1.66,
+      "bun": 35.4,
+      "discontinued_meds": [],
+      "ever_lvef_le_40": "unknown",
+      "recent_hf_worsening_within_6mo": "unknown",
+      "max_affordable_cost": 100,
+      "cost_sensitivity": 5,
+      "insurance_tier": "commercial",
+      "complexity_tolerance": 5,
+      "max_new_classes_per_visit": 2,
+      "care_priority": "default",
+      "comorbidities": [
+        "Atrial Fibrillation",
+        "Chronic Kidney Disease",
+        "Diabetes Mellitus Type 2",
+        "HFrEF"
+      ],
+      "allergies": [],
+      "external_medications": [],
+      "volume_status": {
+        "dry_weight_kg": 70,
+        "current_weight_kg": 73,
+        "exam_findings": [
+          "Edema (1+)",
+          "JVP Elevated",
+          "Orthopnea"
+        ]
+      },
+      "current_regimen": [
+        {
+          "med": "Lisinopril",
+          "dose": {
+            "strength": 20,
+            "unit": "mg"
+          },
+          "selected_frequency": "qd",
+          "exposure": {
+            "status": "active",
+            "adherence": "consistent",
+            "dose_interval_reviewed": true
+          }
+        },
+        {
+          "med": "Carvedilol",
+          "dose": {
+            "strength": 25,
+            "unit": "mg"
+          },
+          "selected_frequency": "bid",
+          "exposure": {
+            "status": "active",
+            "adherence": "consistent",
+            "dose_interval_reviewed": true
+          }
+        },
+        {
+          "med": "Furosemide",
+          "dose": {
+            "strength": 40,
+            "unit": "mg"
+          },
+          "selected_frequency": "qd",
+          "exposure": {
+            "status": "active",
+            "adherence": "consistent",
+            "dose_interval_reviewed": true
+          }
+        }
+      ]
+    },
+    "availableMeds": [
+      "Bisoprolol",
+      "Bumetanide",
+      "Candesartan",
+      "Captopril",
+      "Carvedilol",
+      "Chlorthalidone",
+      "Dapagliflozin",
+      "Digoxin",
+      "Empagliflozin",
+      "Enalapril",
+      "Eplerenone",
+      "Ferric Carboxymaltose",
+      "Finerenone (Kerendia)",
+      "Furoscix (SC Furosemide)",
+      "Furosemide",
+      "Hydralazine/Isosorbide Dinitrate",
+      "Hydrochlorothiazide",
+      "Ivabradine",
+      "Lisinopril",
+      "Losartan",
+      "Metolazone",
+      "Metoprolol Succinate",
+      "Patiromer",
+      "Ramipril",
+      "Sacubitril/Valsartan (Entresto)",
+      "Semaglutide (Wegovy)",
+      "Sodium Zirconium Cyclosilicate (Lokelma)",
+      "Spironolactone",
+      "Tirzepatide (Zepbound)",
+      "Torsemide",
+      "Valsartan",
+      "Vericiguat"
+    ],
+    "prices": {
+      "Sacubitril/Valsartan (Entresto)": 10,
+      "Lisinopril": 3,
+      "Enalapril": 3,
+      "Ramipril": 3,
+      "Captopril": 5,
+      "Valsartan": 5,
+      "Candesartan": 5,
+      "Losartan": 3,
+      "Carvedilol": 3,
+      "Metoprolol Succinate": 5,
+      "Bisoprolol": 5,
+      "Spironolactone": 3,
+      "Eplerenone": 10,
+      "Finerenone (Kerendia)": 10,
+      "Dapagliflozin": 35,
+      "Empagliflozin": 35,
+      "Semaglutide (Wegovy)": 25,
+      "Tirzepatide (Zepbound)": 25,
+      "Furosemide": 3,
+      "Furoscix (SC Furosemide)": 100,
+      "Torsemide": 5,
+      "Bumetanide": 3,
+      "Hydralazine/Isosorbide Dinitrate": 15,
+      "Ivabradine": 30,
+      "Vericiguat": 10,
+      "Patiromer": 0,
+      "Sodium Zirconium Cyclosilicate (Lokelma)": 35,
+      "Ferric Carboxymaltose": 50,
+      "Digoxin": 5,
+      "Metolazone": 5,
+      "Chlorthalidone": 3,
+      "Hydrochlorothiazide": 3
+    }
+  }
+}

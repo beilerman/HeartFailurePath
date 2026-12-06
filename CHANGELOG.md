@@ -2,6 +2,14 @@
 
 All notable changes are recorded here.
 
+## Unreleased - JSON input form of generateAndScoreModifications()
+
+No change to engine output (the rule set stays `2026-12-06.1`). `generateAndScoreModifications` now also takes ONE argument: a JSON string, or the parsed object, of `{"HeartFailurePath": {"patient": {...}, "availableMeds": [...], "prices": {...}}}`. The three-argument call is unchanged and is what the UI and the tests use.
+
+- Step 0 decodes the JSON back into the three values the engine always took (`services/engine/jsonInput.ts`): arrays become Sets, a drug is named and looked up in the formulary, a null means "not entered".
+- A document that is not valid JSON (the alert gives line and column), lacks `HeartFailurePath`, `patient`, `availableMeds` or `prices`, has a misspelt or extra field, or has a field of the wrong type returns a normal output with no option and `INPUT ERROR` alerts. It never throws. The patient itself is still checked by Step 0 as before.
+- Format and examples: `docs/batch/README.md`, `docs/batch/example-input.json`. Tests: `scripts/jsonInputChecks.ts` (20 checks, run by `npm run verify`).
+
 ## 2026-12-06.1 - One input-bounds table and derived fields in engine step 0
 
 Rule set `2026-12-06.1`. Numeric input limits were written twice (the form and the engine) and eGFR, BMI and the atrial fibrillation comorbidity were derived only by the form, so a batch or direct call to `generateAndScoreModifications` could behave differently from the same patient entered in the UI.
