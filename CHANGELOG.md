@@ -2,6 +2,18 @@
 
 All notable changes are recorded here.
 
+## 2026-12-06.1 - One input-bounds table and derived fields in engine step 0
+
+Rule set `2026-12-06.1`. Numeric input limits were written twice (the form and the engine) and eGFR, BMI and the atrial fibrillation comorbidity were derived only by the form, so a batch or direct call to `generateAndScoreModifications` could behave differently from the same patient entered in the UI.
+
+- `services/engine/inputBounds.ts` is the one table of numeric limits. The form (`formValidation.ts`), step 0 (`inputContract.ts`) and the implausible-value stops (`gates.ts`) all read it. A value of 0 is "not entered" for every field.
+- Step 0 now derives a blank eGFR (from creatinine, age and sex) and a blank BMI, and adds the atrial fibrillation comorbidity when the rhythm is AFib (`withDerivedFields`, `inputContract.ts`). The form calls the same function. A value the user entered is kept by the engine.
+- Behaviour changes: SBP 251 to 260, DBP 151 to 200 and creatinine 15 to 20 are now flagged implausible; the age error reads "Age must be 18-120. This model is limited to adults aged 18 years or older."; a blank eGFR with a creatinine entered no longer raises "eGFR not entered", so renal-dependent starts that were withheld for that reason can now be offered; the AFib comorbidity appears in `projected_patient.comorbidities` (the 87 differences in `npm run golden`, nothing else).
+- Potassium still differs slightly by design: the form checks the raw value, the engine the value rounded to one decimal.
+- Tests: `scripts/inputBoundsChecks.ts` (36 checks, run by `npm run verify`). Rewritten to match the new behaviour: the random-patient generator (`r3Generator.ts`), check V10 (R6), a fuzz invariant (`fuzzSweep.ts`) and one sample size (R4 W6a, 600 to 1,200 patients, same threshold).
+- `utils/run_all_tests.sh` runs every test and audit from any directory.
+- `npm run golden` fails until the controller reviews `npm run ranking:diff` and runs `golden:update` in its own commit.
+
 ## 2026-11-25.1 - Computed quantities rounded once (round 13); round 14 clean
 
 Rule set `2026-11-25.1`. Round 13 found that current weight minus dry weight was compared with 1.0 and 2.0 kg thresholds in floating point, so two entries exactly 1.0 kg apart were read differently depending on the digits.
