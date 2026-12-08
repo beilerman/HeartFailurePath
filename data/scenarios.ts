@@ -3330,6 +3330,40 @@ const AUTHORED_SCENARIOS: TestScenario[] = [
         ];
     })(),
 
+    // ===== Perindopril (ACE inhibitor added 2026-12-07; US label, 2022 AHA/ACC/HFSA Table 14): start 2 mg, target 8 mg, 8 mg/day cap below eGFR 80, not offered below eGFR 30, age 70 note =====
+    ...((): TestScenario[] => {
+        const base = {
+            ...INITIAL_PATIENT,
+            age: 62, sex: 'Male' as const, sbp: 126, dbp: 78, pulse: 74, rhythm: 'Sinus' as const,
+            nyha_class: 'II' as const, kccq_score: 62, nt_pro_bnp: 1400, lvef: 30,
+            volume_status: { dry_weight_kg: 80, current_weight_kg: 80.5, exam_findings: new Set<string>() },
+            egfr: 95, creatinine: 0.9, bun: 16, potassium: 4.4,
+            comorbidities: new Set(['HFrEF']),
+            external_medications: new Set<string>(),
+            allergies: new Set<string>(), discontinued_meds: [],
+            current_regimen: [] as RegimenMed[],
+            max_affordable_cost: 20000, cost_sensitivity: 1, insurance_tier: 'cash' as const,
+            complexity_tolerance: 10, max_new_classes_per_visit: 2,
+        };
+        const rest = [
+            { name: 'Carvedilol', strength: 25, freq: 'bid' },
+            { name: 'Spironolactone', strength: 25, freq: 'qd' },
+            { name: 'Dapagliflozin', strength: 10, freq: 'qd' },
+        ];
+        return [
+            { title: 'Perindopril 8 mg eGFR 95 Counts As Target', patient: { ...base,
+                current_regimen: buildCurrentRegimen([{ name: 'Perindopril', strength: 8, freq: 'qd' }, ...rest]) } },
+            { title: 'Perindopril eGFR 25 Excluded With Reason', patient: { ...base, egfr: 25, creatinine: 2.6,
+                current_regimen: buildCurrentRegimen(rest) } },
+            { title: 'Perindopril 16 mg eGFR 70 Reduced To 8 mg Renal Cap', patient: { ...base, egfr: 70, creatinine: 1.2,
+                current_regimen: buildCurrentRegimen([{ name: 'Perindopril', strength: 16, freq: 'qd' }, ...rest]) } },
+            { title: 'Perindopril Age 72 Shows The Over-70 Note', patient: { ...base, age: 72,
+                current_regimen: buildCurrentRegimen([{ name: 'Perindopril', strength: 4, freq: 'qd' }, ...rest]) } },
+            { title: 'Perindopril Age 60 Has No Over-70 Note', patient: { ...base, age: 60,
+                current_regimen: buildCurrentRegimen([{ name: 'Perindopril', strength: 4, freq: 'qd' }, ...rest]) } },
+        ];
+    })(),
+
     // ===== Pregnancy: beta-blockers limited to beta-1-selective agents (2026 ESC heart failure guideline, Recommendation Table 27, Class I C) =====
     ...((): TestScenario[] => {
         const base = {

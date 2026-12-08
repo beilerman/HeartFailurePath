@@ -138,3 +138,27 @@ Do not ship API keys or model secrets in client-side bundles. Keep secrets serve
 
 - (len) Verify that we have all treatment options and at least dummy insurance prices for them. If we don't have insurance prices for a specific treatment option, we should set the price to something arbitrarily high like 999999.99 to exclude them.
 
+- For ACEi:
+
+  Add support for "allergy to another ACEi" and "ask about heriditary angioedema" (from this observation: The two partial gaps (allergy to another ACE inhibitor as a warning, and no hereditary angioedema option) are class-wide policy, so I'd leave them for a separate review. Changing them would alter output for all four drugs.)
+
+  - ARNI class:
+    - Has one med (Entresto) and the code already has all 3 doses.
+  - ACEi class:
+    - these exist:
+      - lisinopril 
+      - enalapril
+      - ramipril
+      - captopril
+    - we might be able to add these:
+      - perindopril (len working on this)
+      - trandolapril
+      - fosinopril
+      - quinapril
+      - benazepril
+      - moexipril
+
+- Add support for system costs including pre- and post-rebate.
+
+- Add cost estimations for Medicare patients, and make this a module that we can reuse across similar systems.
+

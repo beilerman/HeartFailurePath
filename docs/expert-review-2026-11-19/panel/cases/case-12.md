@@ -2,7 +2,7 @@
 
 ## Part 1. The patient
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 A 63-year-old man with an ejection fraction of 28% and NYHA class II symptoms is seen as an outpatient for a heart failure medication review. Blood pressure is 126/78 mmHg and the heart rate is 76 per minute in sinus rhythm. He is at the recorded dry weight. Potassium is 4.4 mEq/L and eGFR is 74 mL/min/1.73 m². He takes no heart failure medication.
 
@@ -53,7 +53,7 @@ Daily dosing: no drugs.
 
 ## Part 2. What the tool shows
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 ### Scope and evidence
 
@@ -228,7 +228,7 @@ Population averages from randomized trials, not a prediction for this patient. T
 
 ### Indicated therapy currently missing
 
-- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1. Option 1 already uses the limit of 2 new drug classes (Carvedilol and Spironolactone); adding a RAAS inhibitor means dropping one. It appears in option 2 (Lisinopril) and option 3 (Lisinopril); could be started: Sacubitril/Valsartan (Entresto), Lisinopril, Enalapril, Ramipril, Captopril, Valsartan, Candesartan, Losartan
+- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1. Option 1 already uses the limit of 2 new drug classes (Carvedilol and Spironolactone); adding a RAAS inhibitor means dropping one. It appears in option 2 (Lisinopril) and option 3 (Lisinopril); could be started: Sacubitril/Valsartan (Entresto), Lisinopril, Enalapril, Ramipril, Perindopril, Captopril, Valsartan, Candesartan, Losartan
 - Evidence-based beta-blocker (carvedilol / metoprolol succinate / bisoprolol): started in option 1 (Carvedilol)
 - Mineralocorticoid receptor antagonist (MRA): started in option 1 (Spironolactone); Finerenone (Kerendia) withheld (Clinical contraindication): LVEF below 40 (FINEARTS-HF enrolled LVEF 40 or higher only; no evidence for HFrEF)
 - SGLT2 inhibitor: not started in option 1. Option 1 already uses the limit of 2 new drug classes (Carvedilol and Spironolactone); adding an SGLT2 inhibitor means dropping one. A plan that starts it (Dapagliflozin) is not among the options shown: its plan costs $54 a month, over budget; could be started: Dapagliflozin, Empagliflozin

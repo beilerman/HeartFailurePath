@@ -377,6 +377,75 @@ export const MEDICATION_FORMULARY: Medication[] = [
         },
     },
     {
+        name: 'Perindopril',
+        drug_class: 'ACEi',
+        // US label (perindopril erbumine tablets; Aceon): hypertension and stable coronary disease only, no heart failure indication. New starts begin at 2 mg
+        // once daily for every patient (2022 AHA/ACC/HFSA Table 14 initial dose; the label start is 4 mg, 2 mg in coronary disease over age 70 and in renal impairment).
+        // The target is 8 mg (label coronary-disease maintenance dose, EUROPA); Table 14 gives 8-16 mg once daily and 2026 ESC Table 11 has no perindopril row.
+        // "Low dose" for the ARNI conversion rule: <= 4 mg/day (judgment: 4 mg is half of the 8 mg target, the same fraction as enalapril 10 mg/day; the Kwak 2023
+        // scoping review defines low as under 4 mg, and this entry keeps the same at-or-below boundary as the other ACE inhibitors; see raasStart.ts).
+        facts: {
+            ...RAAS_K_FACTS,
+            low_dose_max_daily_mg: 4,
+            // Cash price per 30 days by strength (generic cash quotes supplied 2026-12-06; pharmacy/source not recorded). 16 mg is 60 x 8 mg tablets.
+            cash_price_by_dose: { '2': 31.54, '4': 25.19, '8': 26.75, '16': 42.95 },
+            source_differences: [
+                { topic: 'starting dose', label: '4 mg once daily (2 mg in coronary disease over age 70 or with renal impairment) (US perindopril label)',
+                  guideline: '2 mg once daily (2022 AHA/ACC/HFSA Table 14; perindopril is not listed in 2026 ESC Table 11)', tool_follows: 'guideline',
+                  why: 'the label start is a hypertension and coronary-disease dose; label kinetics show about 40% higher exposure in heart failure and about double over age 70' },
+                { topic: 'target dose', label: 'none for heart failure (no labeled indication); 8 mg once daily in stable coronary disease (EUROPA), up to 16 mg a day in hypertension',
+                  guideline: '8 to 16 mg once daily (2022 AHA/ACC/HFSA Table 14; perindopril is not listed in 2026 ESC Table 11)', tool_follows: 'guideline',
+                  why: '8 mg is flagged as the target; the label found no further blood pressure effect from 16 mg over 8 mg, and 16 mg is two 8 mg tablets' },
+            ],
+            regimen_warnings: [
+                { text: 'Drug note: the US perindopril label has no heart failure indication (hypertension and stable coronary disease). The 8 mg target follows the label coronary maintenance dose (EUROPA); 2022 AHA/ACC/HFSA Table 14 lists a 2 mg start and an 8 to 16 mg target, and 2026 ESC Table 11 has no perindopril row. The label found no further blood pressure effect from 16 mg over 8 mg; 16 mg is two 8 mg tablets.' },
+                { text: 'Drug note: label kinetics: perindoprilat exposure is about 40% higher in heart failure (label section 12.3).' },
+                { text: 'Drug note: over age 70 perindopril and perindoprilat concentrations are about twice those of younger patients, and experience above 8 mg is limited (label sections 8.5 and 12.3). Monitor for dizziness and falls.',
+                  when: p => !valueUnknown(p.age) && p.age > 70 },
+                { text: 'Drug note: with kidney function below 80 mL/min perindoprilat exposure is about double (label section 12.3); label dosing in renal impairment is a 2 mg start and no more than 8 mg a day.',
+                  when: p => !valueUnknown(p.egfr) && p.egfr >= 30 && p.egfr < 80 },
+            ],
+        },
+        start_dose_for: () => 2,
+        available_doses: [
+            { strength: 2, unit: 'mg', formulation: 'tablet', frequency_options: ['qd'] }, // Table 14 initial dose
+            { strength: 4, unit: 'mg', formulation: 'tablet', frequency_options: ['qd'] }, // label initial dose (hypertension, coronary disease)
+            { strength: 8, unit: 'mg', formulation: 'tablet', frequency_options: ['qd'], is_target_dose: true }, // label coronary maintenance (EUROPA); bottom of the Table 14 range
+            { strength: 16, unit: 'mg', formulation: 'two tablets (8 mg + 8 mg)', frequency_options: ['qd'], is_target_dose: true }, // top of the Table 14 range; flagged because a dose above the target counts as at target; label hypertension maximum; no 16 mg tablet exists
+        ],
+        chf_effects: (dose) => {
+            // The label has no heart failure effect sizes (EUROPA enrolled stable coronary disease without clinical heart failure). Class-sibling shape,
+            // saturating at 8 mg (label 12.2: ACE inhibition at its maximum by 8 mg; 14.1: 8 and 16 mg indistinguishable). Engine policy, not a measured effect.
+            const d = Math.min(Number(dose), 8);
+            return {
+                lvef_improvement_absolute: 2 + (logBase(2, d / 2) * 0.5),
+                bnp_reduction_percent: 0.15 + (logBase(2, d / 2) * 0.02),
+                weight_reduction_kg: 0,
+                kccq_improvement: 3 + (d / 8 * 2),
+                structure_benefit_points: 15,
+                lavi_reduction_percent: 0.05,
+                lvedd_reduction_percent: 0.03 + (d / 8 * 0.02)
+            };
+        },
+        hemodynamic_effects: (dose) => {
+            // Label 14.1 (hypertension, baseline about 150/100): 8 and 16 mg lower the supine trough systolic pressure by 9 to 15 mmHg; the upper end is used (safety).
+            // 2 and 4 mg are evenly spaced between the class floor (5 at the start tier) and 15; the label says only "little effect" and "lowers".
+            // The label gives no potassium figure ("a small increase"): the class value is kept.
+            const d = Number(dose);
+            return { sbp_drop: d >= 8 ? 15 : d >= 4 ? 10 : 5, hr_drop: 0, potassium_change: 0.20 };
+        },
+        // Display-only rates. Cough is the label rate (12% against 4.5% on placebo, hypertension trials); the others are the class values (the label's
+        // hypertension-trial rates for hypotension and angioedema are not comparable with heart failure and the label warns against cross-label comparison).
+        side_effects: () => ({ cough: 0.12, hypotension: 0.08, hyperkalemia: 0.06, angioedema: 0.01 }),
+        ...ci([
+            CI_ANGIOEDEMA, ...raasPotassiumChecks('Perindopril'), pregnancyCheck(BOXED_FETAL_TOXICITY), CI_BILATERAL_RAS, CI_ALISKIREN_DIABETES,
+            { reason: 'Creatinine clearance below 30 mL/min (label: not recommended)', when: p => !valueUnknown(p.egfr) && p.egfr < 30 },
+        ]),
+        // Label 2.3 and 12.3: not recommended below creatinine clearance 30; with lesser impairment the dose is not to exceed 8 mg a day (exposure about
+        // double at clearance 30 to 80). The label states creatinine clearance; the tool applies the cutoff to eGFR, as the other entries do.
+        renal_adjustment: (egfr) => egfr < 80 ? { max_dose: 8, caution: true } : {},
+    },
+    {
         name: 'Captopril',
         drug_class: 'ACEi',
         // New starts begin at 6.25 mg tid (2022 Table 14). "Low dose" for the ARNI conversion rule: <= 75 mg/day
@@ -2023,6 +2092,7 @@ const ALLERGY_ALIASES_BY_DRUG: Record<string, string[]> = {
     'Enalapril': ['vasotec'],
     'Ramipril': ['altace'],
     'Captopril': ['capoten'],
+    'Perindopril': ['aceon', 'coversyl', 'prestalia'], // Prestalia = perindopril arginine/amlodipine (no formulary entry of its own)
     'Valsartan': ['diovan'],
     'Candesartan': ['atacand'],
     'Losartan': ['cozaar'],

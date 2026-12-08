@@ -28,6 +28,14 @@ export const DRUG_PRICES: Record<string, DrugPriceEntry> = {
         cash: 5, commercial_copay: 3, medicare_copay: 3,
         generic_available: true, has_copay_card: false, tier: 'generic'
     },
+    'Perindopril': {
+        // Cash by strength is applied through facts.cash_price_by_dose (2 mg $31.54, 4 mg $25.19, 8 mg $26.75, 16 mg = 60 x 8 mg $42.95); `cash` here is the
+        // 8 mg target-dose figure. Generic cash quotes supplied 2026-12-06 (pharmacy or source not recorded). Copays of $1 a month for Medicare and commercial
+        // plans were supplied for this entry; a separate system (payer) cost of $20 a month was also supplied but the tool has no field for it yet.
+        cash: 26.75, commercial_copay: 1, medicare_copay: 1,
+        generic_available: true, has_copay_card: false, tier: 'generic',
+        notes: 'Generic perindopril erbumine tablets; cash by strength: 2 mg $31.54, 4 mg $25.19, 8 mg $26.75, 16 mg (two 8 mg tablets) $42.95'
+    },
     'Captopril': {
         cash: 8, commercial_copay: 5, medicare_copay: 5,
         generic_available: true, has_copay_card: false, tier: 'generic',

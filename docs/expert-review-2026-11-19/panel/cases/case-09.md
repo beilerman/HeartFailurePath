@@ -2,7 +2,7 @@
 
 ## Part 1. The patient
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 A 61-year-old man with an ejection fraction of 28% and NYHA class II symptoms is seen as an outpatient for a heart failure medication review. Blood pressure is 124/78 mmHg and the heart rate is 76 per minute in sinus rhythm. He is at the recorded dry weight. Potassium and kidney function have not been entered. He takes no heart failure medication.
 
@@ -53,7 +53,7 @@ Daily dosing: no drugs.
 
 ## Part 2. What the tool shows
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 ### Scope and evidence
 
@@ -135,7 +135,7 @@ Population averages from randomized trials, not a prediction for this patient. T
 
 ### Indicated therapy currently missing
 
-- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1; Sacubitril/Valsartan (Entresto) withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new angiotensin receptor-neprilysin inhibitor start needs a current potassium and renal function: obtain a BMP first; Lisinopril, Enalapril, Ramipril, Captopril withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new ACE inhibitor start needs a current potassium and renal function: obtain a BMP first; Valsartan, Candesartan, Losartan withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new angiotensin receptor blocker start needs a current potassium and renal function: obtain a BMP first
+- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1; Sacubitril/Valsartan (Entresto) withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new angiotensin receptor-neprilysin inhibitor start needs a current potassium and renal function: obtain a BMP first; Lisinopril, Enalapril, Ramipril, Perindopril, Captopril withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new ACE inhibitor start needs a current potassium and renal function: obtain a BMP first; Valsartan, Candesartan, Losartan withheld (Potassium and renal function required): potassium and renal function (eGFR/creatinine) are blank (not entered): a new angiotensin receptor blocker start needs a current potassium and renal function: obtain a BMP first
 - Evidence-based beta-blocker (carvedilol / metoprolol succinate / bisoprolol): started in option 1 (Carvedilol)
 - Mineralocorticoid receptor antagonist (MRA): not started in option 1; Spironolactone, Eplerenone withheld (Decision-specific information required): Renal data required: cannot assess renal safety (obtain BMP before initiation); Finerenone (Kerendia) withheld (Clinical contraindication): LVEF below 40 (FINEARTS-HF enrolled LVEF 40 or higher only; no evidence for HFrEF)
 - SGLT2 inhibitor: not started in option 1; Dapagliflozin, Empagliflozin withheld (Decision-specific information required): Information required before starting: renal function

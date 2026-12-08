@@ -2,7 +2,7 @@
 
 ## Part 1. The patient
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 A 40-year-old woman with an ejection fraction of 30% and NYHA class II symptoms is seen as an outpatient for a heart failure medication review. Blood pressure is 116/72 mmHg and the heart rate is 82 per minute in sinus rhythm. She is at the recorded dry weight. Potassium is 4.2 mEq/L and eGFR is 91 mL/min/1.73 m². She takes Carvedilol 6.25 mg twice daily.
 
@@ -54,7 +54,7 @@ Daily dosing: 2 doses a day from 1 drug.
 
 ## Part 2. What the tool shows
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 ### Scope and evidence
 
@@ -116,7 +116,7 @@ Population averages from randomized trials, not a prediction for this patient. T
 
 ### Indicated therapy currently missing
 
-- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1; Sacubitril/Valsartan (Entresto), Lisinopril, Enalapril, Ramipril, Captopril, Valsartan, Candesartan, Losartan withheld (Decision-specific information required): Information required before starting: pregnancy status (or not applicable)
+- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1; Sacubitril/Valsartan (Entresto), Lisinopril, Enalapril, Ramipril, Perindopril, Captopril, Valsartan, Candesartan, Losartan withheld (Decision-specific information required): Information required before starting: pregnancy status (or not applicable)
 - Mineralocorticoid receptor antagonist (MRA): not started in option 1; Spironolactone, Eplerenone, Finerenone (Kerendia) withheld (Decision-specific information required): Information required before starting: pregnancy status (or not applicable)
 - SGLT2 inhibitor: not started in option 1; Dapagliflozin, Empagliflozin withheld (Decision-specific information required): Information required before starting: pregnancy status (or not applicable)
 

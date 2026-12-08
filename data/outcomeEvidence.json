@@ -6,7 +6,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Captopril",
@@ -42,7 +43,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Captopril",
@@ -78,7 +80,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Candesartan"
@@ -115,7 +118,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Candesartan"
@@ -282,7 +286,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Perindopril"
@@ -315,7 +320,8 @@
    "Lisinopril",
    "Enalapril",
    "Ramipril",
-   "Captopril"
+   "Captopril",
+   "Perindopril"
   ],
   "tested_drugs": [
    "Perindopril"

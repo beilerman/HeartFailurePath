@@ -41,7 +41,7 @@ export function runMedicationPropertyChecks(): { passed: number; failed: number 
         catch (e) { failed++; console.error(`[FAIL] Medication properties: ${name}: ${e}`); }
     };
     check('all formulary dose/frequency effect functions are finite with valid fractional reductions', () => {
-        assert.equal(MEDICATION_FORMULARY.length, 32); assert.equal(tiers.length, 122);
+        assert.equal(MEDICATION_FORMULARY.length, 33); assert.equal(tiers.length, 126);
         for (const r of tiers) {
             const chf = r.med.chf_effects(effectDose(r)), hemo = r.med.hemodynamic_effects(effectDose(r));
             for (const [key, value] of Object.entries({ ...chf, ...hemo })) {
@@ -52,7 +52,7 @@ export function runMedicationPropertyChecks(): { passed: number; failed: number 
             }
         }
     });
-    check('replacing any of 122 exposures with itself cannot change physiology', () => {
+    check('replacing any of 126 exposures with itself cannot change physiology', () => {
         for (const a of tiers) {
             const p = baseline([a]);
             const unchanged = simulate(p, [], [a]).projectedPatient;

@@ -873,7 +873,7 @@ export function runEngineReadinessR11Checks(): { passed: number; failed: number 
         assert.deepEqual(faults, [], faults.join(' || ')); assert.ok(direct > 38000 && engine > 1000, `${direct} ${engine}`);
     });
 
-    check('B0 the rule set is 2026-12-06.1', () => { assert.equal(RULESET_VERSION, '2026-12-06.1'); });
+    check('B0 the rule set is 2026-12-07.1', () => { assert.equal(RULESET_VERSION, '2026-12-07.1'); });
     void isFuroscix; void NO_OPTION_PATHS;
     return { passed, failed };
 }

@@ -2,7 +2,7 @@
 
 ## Part 1. The patient
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 A 56-year-old man with an ejection fraction of 28% and NYHA class II symptoms is seen as an outpatient for a heart failure medication review. Blood pressure is 128/80 mmHg and the heart rate is 72 per minute in sinus rhythm. He is at the recorded dry weight. Potassium is 4.5 mEq/L and eGFR is 68 mL/min/1.73 m². He takes Carvedilol 12.5 mg twice daily.
 
@@ -53,7 +53,7 @@ Daily dosing: 2 doses a day from 1 drug.
 
 ## Part 2. What the tool shows
 
-Rule set 2026-12-06.1, dated 6 December 2026. The patient is constructed for this review and is not a real person.
+Rule set 2026-12-07.1, dated 7 December 2026. The patient is constructed for this review and is not a real person.
 
 ### Scope and evidence
 
@@ -235,7 +235,7 @@ Population averages from randomized trials, not a prediction for this patient. T
 
 ### Indicated therapy currently missing
 
-- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1. Option 1 already uses the limit of 2 new drug classes (Dapagliflozin and Eplerenone); adding a RAAS inhibitor means dropping one. A plan that starts it (Losartan) is not among the options shown: it ranks below the three options shown; could be started: Valsartan, Candesartan, Losartan; Lisinopril withheld (Previously discontinued): Angioedema; Enalapril, Ramipril, Captopril withheld (ACE inhibitor intolerance): Angioedema is recorded: an ACE inhibitor is not used after angioedema; Sacubitril/Valsartan (Entresto) withheld (ARNI after angioedema): ARNI excluded: neprilysin inhibition worsens bradykinin-mediated angioedema risk
+- RAAS inhibitor (ARNI preferred for HFrEF): not started in option 1. Option 1 already uses the limit of 2 new drug classes (Dapagliflozin and Eplerenone); adding a RAAS inhibitor means dropping one. A plan that starts it (Losartan) is not among the options shown: it ranks below the three options shown; could be started: Valsartan, Candesartan, Losartan; Lisinopril withheld (Previously discontinued): Angioedema; Enalapril, Ramipril, Perindopril, Captopril withheld (ACE inhibitor intolerance): Angioedema is recorded: an ACE inhibitor is not used after angioedema; Sacubitril/Valsartan (Entresto) withheld (ARNI after angioedema): ARNI excluded: neprilysin inhibition worsens bradykinin-mediated angioedema risk
 - Mineralocorticoid receptor antagonist (MRA): started in option 1 (Eplerenone); Finerenone (Kerendia) withheld (Clinical contraindication): LVEF below 40 (FINEARTS-HF enrolled LVEF 40 or higher only; no evidence for HFrEF)
 - SGLT2 inhibitor: started in option 1 (Dapagliflozin)
 

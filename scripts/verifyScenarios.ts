@@ -3,6 +3,7 @@ import { runSystemicReviewChecks } from './systemicReviewChecks';
 import { runIncompleteDataChecks } from './incompleteDataChecks';
 import { runInputBoundsChecks } from './inputBoundsChecks';
 import { runJsonInputChecks } from './jsonInputChecks';
+import { runPerindoprilChecks } from './perindoprilChecks';
 import { runMedicationPropertyChecks } from './medicationPropertyChecks';
 import { loopReductionHeldAtModeledPlateau, smallestStepBelow } from '../services/engine/candidates';
 import { dosesPerDay } from '../services/engine/regimenUtils';
@@ -172,7 +173,8 @@ const ASSERTION_TITLE_MARKERS = [
     'ESC26-Diuretic',
     'ESC26-Renal',
     'ESC26-Alerts',
-    'ESC26-RAAS-Start'
+    'ESC26-RAAS-Start',
+    'Perindopril',
 ];
 
 function classGroupForVisitLimit(drugClass: string): string {
@@ -4383,6 +4385,8 @@ async function runVerification() {
         passed += inputBounds.passed; failed += inputBounds.failed;
         const jsonInput = runJsonInputChecks();
         passed += jsonInput.passed; failed += jsonInput.failed;
+        const perindopril = runPerindoprilChecks();
+        passed += perindopril.passed; failed += perindopril.failed;
         const transitions = runTreatmentTransitionChecks();
         passed += transitions.passed; failed += transitions.failed;
         const medications = runMedicationPropertyChecks();

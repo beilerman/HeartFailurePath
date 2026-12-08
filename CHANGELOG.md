@@ -2,9 +2,20 @@
 
 All notable changes are recorded here.
 
+## 2026-12-07.1 - Perindopril added to the formulary
+
+Rule set `2026-12-07.1`. Perindopril erbumine (ACE inhibitor, US market) is a formulary drug: 33 medications, 126 dose-frequency entries.
+
+- Doses: 2, 4, 8 and 16 mg once daily; new starts are 2 mg for every patient (2022 AHA/ACC/HFSA Table 14); 8 mg is the target and 16 mg is flagged as at or above target. No more than 8 mg a day below eGFR 80 (label kinetics); not offered below eGFR 30 (label). A note appears over age 70. The sacubitril/valsartan "low dose" ceiling is 4 mg a day.
+- Evidence: the ACE-inhibitor class rows (outcome, symptom, harm) apply to perindopril as to lisinopril; the label has no heart failure indication and EUROPA enrolled stable coronary disease. Matrix row HF-RAAS-015; label set id 87768fbf-7c63-47da-8925-0316f343d6ef.
+- Price: generic cash by strength (`facts.cash_price_by_dose`), copay $1 a month. A separate payer ("system") cost of $20 a month was supplied and is not modeled; the formulary has no field for it yet.
+- Aliases: Aceon, Coversyl, Prestalia. Five scenarios ("Perindopril ...") and `scripts/perindoprilChecks.ts` (10 checks, run by `npm run verify`).
+- Existing checks updated for the new counts: drug and dose-entry totals, ACE inhibitors matched by an allergy phrase (4 to 5), EUROPA as an allowed trial name.
+- `golden` and the panel packet change and need refreshing (`npm run golden:update` after reviewing `npm run ranking:diff`; `npm run panel:cases`).
+
 ## Unreleased - JSON input form of generateAndScoreModifications()
 
-No change to engine output (the rule set stays `2026-12-06.1`). `generateAndScoreModifications` now also takes ONE argument: a JSON string, or the parsed object, of `{"HeartFailurePath": {"patient": {...}, "availableMeds": [...], "prices": {...}}}`. The three-argument call is unchanged and is what the UI and the tests use.
+No change to engine output from this change itself (the rule set is `2026-12-07.1` because of the perindopril entry above). `generateAndScoreModifications` now also takes ONE argument: a JSON string, or the parsed object, of `{"HeartFailurePath": {"patient": {...}, "availableMeds": [...], "prices": {...}}}`. The three-argument call is unchanged and is what the UI and the tests use.
 
 - Step 0 decodes the JSON back into the three values the engine always took (`services/engine/jsonInput.ts`): arrays become Sets, a drug is named and looked up in the formulary, a null means "not entered".
 - A document that is not valid JSON (the alert gives line and column), lacks `HeartFailurePath`, `patient`, `availableMeds` or `prices`, has a misspelt or extra field, or has a field of the wrong type returns a normal output with no option and `INPUT ERROR` alerts. It never throws. The patient itself is still checked by Step 0 as before.

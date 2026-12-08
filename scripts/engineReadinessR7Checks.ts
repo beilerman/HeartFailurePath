@@ -630,7 +630,7 @@ export function runEngineReadinessR7Checks(): { passed: number; failed: number }
         const r = sweep('w10c', 500); assert.deepEqual(r.faults, []);
         const f = MEDICATION_FORMULARY;
         assert.deepEqual([...resolveAllergy('allergic to lisinopril', f)], ['Lisinopril']); assert.deepEqual(resolveAllergy('swelling of lips with Entresto', f), ['Sacubitril/Valsartan (Entresto)']);
-        assert.equal(resolveAllergy('ACE inhibitors - cough', f).length, 4); assert.deepEqual(resolveAllergy('low sodium diet', f), []); assert.deepEqual(resolveAllergy('xyzzy', f), []);
+        assert.equal(resolveAllergy('ACE inhibitors - cough', f).length, 5); assert.deepEqual(resolveAllergy('low sodium diet', f), []); assert.deepEqual(resolveAllergy('xyzzy', f), []);
     });
 
     // ---------------- W11 --------------------------------------------------------------------------------------------------------------------------------------------------------------
